@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniTV net – Download Oficial</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#050816;
+      --card:#0f172a;
+      --card-soft:#111827;
+      --accent:#ff7c3a;
+      --accent-alt:#4f46e5;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+      --border:#1f2933;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      min-height:100vh;
+      background:radial-gradient(circle at top,#1e293b 0,#020617 55%,#000 100%);
+      color:var(--text);
+      font-family:'Poppins',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+    }
+    .page{
+      max-width:960px;
+      margin:0 auto;
+      padding:26px 16px 40px;
+    }
+    header{
+      text-align:center;
+      margin-bottom:20px;
+    }
+    .logo{
+      width:86px;
+      height:86px;
+      border-radius:20px;
+      object-fit:cover;
+      box-shadow:0 0 22px rgba(248,113,113,.5),0 0 28px rgba(59,130,246,.55);
+      background:#020617;
+    }
+    .title{
+      margin-top:10px;
+      font-size:1.8rem;
+      font-weight:700;
+    }
+    .subtitle{
+      font-size:.95rem;
+      color:var(--muted);
+      margin-top:2px;
+    }
+    .badge{
+      display:inline-block;
+      margin-top:10px;
+      padding:4px 10px;
+      border-radius:999px;
+      background:rgba(15,23,42,.9);
+      border:1px solid rgba(148,163,184,.8);
+      font-size:.8rem;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:var(--muted);
+    }
+    .layout{
+      margin-top:26px;
+      display:grid;
+      grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+      gap:18px;
+      align-items:stretch;
+    }
+    .panel{
+      background:var(--card);
+      border-radius:20px;
+      padding:18px 18px 16px;
+      border:1px solid rgba(148,163,184,.5);
+      box-shadow:0 18px 40px rgba(15,23,42,.9);
+    }
+    .panel-title{
+      font-size:1.3rem;
+      font-weight:600;
+      margin-bottom:6px;
+    }
+    .panel-text{
+      font-size:.92rem;
+      color:var(--muted);
+      line-height:1.5;
+      margin-bottom:14px;
+    }
+    .tutorial{
+      background:#111827;
+      border-radius:16px;
+      border:1px solid rgba(79,70,229,.9);
+      padding:12px 12px 10px;
+      display:grid;
+      grid-template-columns:auto minmax(0,1fr);
+      gap:10px;
+      margin-bottom:14px;
+    }
+    .tutorial-icon{
+      width:32px;height:32px;
+      border-radius:999px;
+      border:1px solid rgba(209,213,219,.9);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.4rem;
+      background:#020617;
+    }
+    .tutorial-heading{
+      font-size:.9rem;
+      font-weight:600;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      margin-bottom:4px;
+    }
+    .tutorial-text{
+      font-size:.88rem;
+      color:#e5e7eb;
+      line-height:1.45;
+    }
+    .tutorial-text strong{color:#fed7aa;}
+    .buttons{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:4px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:11px 18px;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-size:.9rem;
+      font-weight:600;
+      text-transform:uppercase;
+      letter-spacing:.06em;
+      text-decoration:none;
+      transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,#f97316,#fb923c,#facc15);
+      color:#020617;
+      box-shadow:0 0 22px rgba(251,146,60,.9);
+    }
+    .btn-primary:hover{
+      filter:brightness(1.05);
+      transform:translateY(-1px);
+    }
+    .btn-secondary{
+      background:transparent;
+      color:var(--muted);
+      border:1px solid rgba(148,163,184,.9);
+    }
+    .btn-secondary:hover{
+      border-color:var(--accent);
+      box-shadow:0 0 16px rgba(248,113,113,.7);
+      transform:translateY(-1px);
+    }
+    .btn-note{
+      display:block;
+      font-size:.7rem;
+      text-transform:none;
+      letter-spacing:0;
+      opacity:.9;
+      margin-left:4px;
+    }
+    .side-card{
+      background:var(--card-soft);
+      border-radius:20px;
+      border:1px solid var(--border);
+      overflow:hidden;
+      box-shadow:0 18px 40px rgba(15,23,42,.85);
+    }
+    .side-card img{
+      width:100%;
+      height:210px;
+      object-fit:cover;
+      display:block;
+    }
+    .side-card-body{
+      padding:11px 12px 12px;
+      font-size:.86rem;
+      color:var(--muted);
+      border-top:1px solid rgba(30,64,175,.8);
+    }
+    .features{
+      margin-top:26px;
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:12px;
+    }
+    .feature{
+      background:#0b1220;
+      border-radius:16px;
+      padding:11px 12px;
+      border:1px solid rgba(31,41,55,.95);
+      font-size:.86rem;
+      color:var(--muted);
+    }
+    .feature-title{
+      font-size:.78rem;
+      text-transform:uppercase;
+      letter-spacing:.1em;
+      font-weight:600;
+      color:#e5e7eb;
+      margin-bottom:4px;
+    }
+    .gallery{
+      margin-top:24px;
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:12px;
+    }
+    .gallery figure{
+      background:#020617;
+      border-radius:16px;
+      overflow:hidden;
+      border:1px solid var(--border);
+    }
+    .gallery img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    footer{
+      margin-top:30px;
+      padding-top:14px;
+      border-top:1px solid rgba(30,64,175,.9);
+      text-align:center;
+      font-size:.8rem;
+      color:var(--muted);
+    }
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:18px;
+      transform:translateX(-50%) translateY(110%);
+      background:rgba(15,23,42,.98);
+      border-radius:999px;
+      border:1px solid rgba(34,197,94,.9);
+      padding:8px 14px;
+      font-size:.82rem;
+      color:#bbf7d0;
+      display:flex;
+      align-items:center;
+      gap:6px;
+      box-shadow:0 0 18px rgba(34,197,94,.7);
+      opacity:0;
+      transition:opacity .25s ease,transform .25s ease;
+      z-index:20;
+    }
+    .toast.show{
+      opacity:1;
+      transform:translateX(-50%) translateY(0);
+    }
+    @media (max-width:900px){
+      .layout{grid-template-columns:1fr;}
+      .side-card{order:-1;}
+      .features,.gallery{grid-template-columns:repeat(2,minmax(0,1fr));}
+    }
+    @media (max-width:640px){
+      .features,.gallery{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <img src="images/UniTV-net-logo.png" alt="UniTV net" class="logo">
+        <h1 class="title">UniTV net</h1>
+        <p class="subtitle">Baixe o aplicativo oficial para assistir TV ao vivo, filmes e séries.</p>
+      </div>
+      <div class="badge">Download oficial</div>
+    </header>
+
+    <main>
+      <section class="layout" aria-label="Área de download">
+        <div class="panel">
+          <h2 class="panel-title">Como baixar o UniTV net</h2>
+          <p class="panel-text">
+            Use os botões abaixo para fazer o download direto ou copiar o link e abrir no navegador do seu celular.
+          </p>
+
+          <div class="tutorial">
+            <div class="tutorial-icon">⋮</div>
+            <div>
+              <div class="tutorial-heading">Se você veio do TikTok</div>
+              <p class="tutorial-text">
+                O TikTok não inicia downloads dentro do app. Para baixar o UniTV net:<br>
+                • Toque nos <strong>3 pontinhos</strong> no canto superior da tela para abrir no navegador<br>
+                • Escolha <strong>“Abrir no navegador”</strong> se aparecer essa opção<br>
+                • Ou use o botão <strong>Copiar link</strong> abaixo e cole no navegador do seu celular.
+              </p>
+            </div>
+          </div>
+
+          <div class="buttons">
+            <a class="btn btn-primary" href="https://abre.bio/UTKYMW" target="_blank" rel="noopener">
+              Baixar UniTV net
+            </a>
+            <button class="btn btn-secondary" type="button" onclick="copyLink()">
+              Copiar link
+              <span class="btn-note">para colar no navegador</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="side-card" aria-hidden="true">
+          <img src="images/banner.webp" alt="Interface do UniTV net">
+          <div class="side-card-body">
+            Visual moderno e fácil de usar, com categorias para TV ao vivo, filmes, séries e conteúdo infantil.
+          </div>
+        </aside>
+      </section>
+
+      <section class="features" aria-label="Destaques do app">
+        <article class="feature">
+          <div class="feature-title">Qualidade</div>
+          Conteúdo em alta definição e suporte a 4K quando disponível.
+        </article>
+        <article class="feature">
+          <div class="feature-title">Filmes & séries</div>
+          Títulos organizados para você assistir quando quiser.
+        </article>
+        <article class="feature">
+          <div class="feature-title">Conteúdo infantil</div>
+          Área dedicada com desenhos e cartoons para as crianças.
+        </article>
+      </section>
+
+      <section class="gallery" aria-label="Exemplos de conteúdo">
+        <figure>
+          <img src="images/4K-Quanlity.webp" alt="Qualidade 4K">
+        </figure>
+        <figure>
+          <img src="images/kids-content.webp" alt="Conteúdo infantil na TV">
+        </figure>
+        <figure>
+          <img src="images/live-sports.webp" alt="Transmissão de esportes ao vivo">
+        </figure>
+      </section>
+    </main>
+
+    <footer>
+      © 2025 UniTV net — Todos os direitos reservados.
+    </footer>
+  </div>
+
+  <div id="toast" class="toast">
+    <span>✔</span>
+    <span>Link copiado! Abra no navegador para baixar.</span>
+  </div>
+
+  <script>
+    function copyLink(){
+      var link = "https://abre.bio/UTKYMW";
+      function showToast(){
+        var t = document.getElementById("toast");
+        t.classList.add("show");
+        setTimeout(function(){ t.classList.remove("show"); }, 2400);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(showToast).catch(function(){
+          fallbackCopy(link, showToast);
+        });
+      } else {
+        fallbackCopy(link, showToast);
+      }
+    }
+    function fallbackCopy(text, cb){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand("copy"); }catch(e){ alert("Copie o link manualmente: " + text); }
+      document.body.removeChild(ta);
+      if (typeof cb === "function"){ cb(); }
+    }
+  </script>
+</body>
+</html>
